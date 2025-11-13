@@ -1,0 +1,440 @@
+  [1m[35m (80.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (95.3ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (24.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreatePosts (20251113124236)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  [1m[35m (32.9ms)[0m  [1m[35mCREATE TABLE "posts" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar, "body" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES (?)[0m  [["version", "20251113124236"]]
+  [1m[36mTRANSACTION (46.9ms)[0m  [1m[36mcommit transaction[0m
+Migrating to CreateComments (20251113124313)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  [1m[35m (33.7ms)[0m  [1m[35mCREATE TABLE "comments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "post_id" integer NOT NULL, "body" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_2fd19c0db7"
+FOREIGN KEY ("post_id")
+  REFERENCES "posts" ("id")
+)[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_comments_on_post_id" ON "comments" ("post_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (12.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES (?)[0m  [["version", "20251113124313"]]
+  [1m[36mTRANSACTION (48.5ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mActiveRecord::InternalMetadata Load (39.3ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? LIMIT ?[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mActiveRecord::InternalMetadata Create (31.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES (?, ?, ?, ?)[0m  [["key", "environment"], ["value", "development"], ["created_at", "2025-11-13 12:43:54.531552"], ["updated_at", "2025-11-13 12:43:54.531552"]]
+  [1m[36mTRANSACTION (58.3ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (24.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for 127.0.0.1 at 2025-11-13 13:04:49 +0000
+Started GET "/" for 127.0.0.1 at 2025-11-13 13:04:49 +0000
+  [1m[36mActiveRecord::SchemaMigration Pluck (20.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Rails::WelcomeController#index as HTML
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /var/lib/gems/2.7.0/gems/railties-7.0.10/lib/rails/templates/rails/welcome/index.html.erb
+  Rendering /var/lib/gems/2.7.0/gems/railties-7.0.10/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /var/lib/gems/2.7.0/gems/railties-7.0.10/lib/rails/templates/rails/welcome/index.html.erb (Duration: 27.3ms | Allocations: 686)
+  Rendered /var/lib/gems/2.7.0/gems/railties-7.0.10/lib/rails/templates/rails/welcome/index.html.erb (Duration: 1.5ms | Allocations: 512)
+Completed 200 OK in 566ms (Views: 118.3ms | ActiveRecord: 0.0ms | Allocations: 9617)
+
+
+Completed 200 OK in 530ms (Views: 118.1ms | ActiveRecord: 0.0ms | Allocations: 9097)
+
+
+Started GET "/post/new" for 127.0.0.1 at 2025-11-13 13:05:01 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/post/new"):
+  
+Started GET "/posts/new" for 127.0.0.1 at 2025-11-13 13:05:24 +0000
+Processing by PostsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/new.html.erb within layouts/application
+  Rendered posts/_form.html.erb (Duration: 81.6ms | Allocations: 2358)
+  Rendered posts/new.html.erb within layouts/application (Duration: 85.7ms | Allocations: 2640)
+  Rendered layout layouts/application.html.erb (Duration: 2357.4ms | Allocations: 90938)
+Completed 200 OK in 2540ms (Views: 2360.0ms | ActiveRecord: 105.0ms | Allocations: 107213)
+
+
+Started POST "/posts" for 127.0.0.1 at 2025-11-13 13:06:37 +0000
+Processing by PostsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "post"=>{"title"=>"Cloud-based Widgets", "body"=>"Blah,Blah, blah"}, "commit"=>"Create Post"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/posts_controller.rb:27:in `block in create'
+  [1m[36mPost Create (31.0ms)[0m  [1m[32mINSERT INTO "posts" ("title", "body", "created_at", "updated_at") VALUES (?, ?, ?, ?)[0m  [["title", "Cloud-based Widgets"], ["body", "Blah,Blah, blah"], ["created_at", "2025-11-13 13:06:37.781644"], ["updated_at", "2025-11-13 13:06:37.781644"]]
+  ↳ app/controllers/posts_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (60.7ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/posts_controller.rb:27:in `block in create'
+Redirected to http://0.0.0.0:3000/posts/1
+Completed 302 Found in 132ms (ActiveRecord: 91.8ms | Allocations: 2866)
+
+
+Started GET "/posts/1" for 127.0.0.1 at 2025-11-13 13:06:37 +0000
+Processing by PostsController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mPost Load (24.6ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:63:in `set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 3.0ms | Allocations: 189)
+  Rendered posts/show.html.erb within layouts/application (Duration: 35.2ms | Allocations: 1311)
+  Rendered layout layouts/application.html.erb (Duration: 65.6ms | Allocations: 2616)
+Completed 200 OK in 113ms (Views: 71.5ms | ActiveRecord: 24.6ms | Allocations: 5209)
+
+
+Started GET "/posts" for 127.0.0.1 at 2025-11-13 13:07:03 +0000
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (22.9ms)[0m  [1m[34mSELECT "posts".* FROM "posts"[0m
+  ↳ app/views/posts/index.html.erb:6
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/index.html.erb within layouts/application (Duration: 42.1ms | Allocations: 1092)
+  Rendered layout layouts/application.html.erb (Duration: 68.0ms | Allocations: 2407)
+Completed 200 OK in 75ms (Views: 47.7ms | ActiveRecord: 22.9ms | Allocations: 2758)
+
+
+Started GET "/posts/1" for 127.0.0.1 at 2025-11-13 13:07:05 +0000
+Processing by PostsController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mPost Load (21.7ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:63:in `set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/show.html.erb within layouts/application (Duration: 7.5ms | Allocations: 535)
+  Rendered layout layouts/application.html.erb (Duration: 28.6ms | Allocations: 1833)
+Completed 200 OK in 71ms (Views: 38.1ms | ActiveRecord: 21.7ms | Allocations: 2543)
+
+
+Started GET "/comments" for 127.0.0.1 at 2025-11-13 13:07:29 +0000
+Processing by CommentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering comments/index.html.erb within layouts/application
+  [1m[36mComment Load (24.4ms)[0m  [1m[34mSELECT "comments".* FROM "comments"[0m
+  ↳ app/views/comments/index.html.erb:6
+  Rendered comments/index.html.erb within layouts/application (Duration: 36.1ms | Allocations: 945)
+  Rendered layout layouts/application.html.erb (Duration: 60.5ms | Allocations: 2259)
+Completed 200 OK in 173ms (Views: 38.2ms | ActiveRecord: 24.4ms | Allocations: 5115)
+
+
+Started GET "/comments/new" for 127.0.0.1 at 2025-11-13 13:07:32 +0000
+Processing by CommentsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering comments/new.html.erb within layouts/application
+  Rendered comments/_form.html.erb (Duration: 4.3ms | Allocations: 1411)
+  Rendered comments/new.html.erb within layouts/application (Duration: 8.1ms | Allocations: 1690)
+  Rendered layout layouts/application.html.erb (Duration: 19.8ms | Allocations: 3002)
+Completed 200 OK in 118ms (Views: 20.4ms | ActiveRecord: 87.5ms | Allocations: 16245)
+
+
+Started POST "/comments" for 127.0.0.1 at 2025-11-13 13:07:44 +0000
+Processing by CommentsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "comment"=>{"post_id"=>"1", "body"=>"This is great"}, "commit"=>"Create Comment"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+  [1m[36mPost Load (16.6ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+  [1m[36mComment Create (14.6ms)[0m  [1m[32mINSERT INTO "comments" ("post_id", "body", "created_at", "updated_at") VALUES (?, ?, ?, ?)[0m  [["post_id", 1], ["body", "This is great"], ["created_at", "2025-11-13 13:07:44.906128"], ["updated_at", "2025-11-13 13:07:44.906128"]]
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (59.9ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+Redirected to http://0.0.0.0:3000/comments/1
+Completed 302 Found in 332ms (ActiveRecord: 91.2ms | Allocations: 8177)
+
+
+Started GET "/comments/1" for 127.0.0.1 at 2025-11-13 13:07:45 +0000
+Processing by CommentsController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mComment Load (25.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:63:in `set_comment'
+  Rendering layout layouts/application.html.erb
+  Rendering comments/show.html.erb within layouts/application
+  Rendered comments/_comment.html.erb (Duration: 2.6ms | Allocations: 182)
+  Rendered comments/show.html.erb within layouts/application (Duration: 8.4ms | Allocations: 1039)
+  Rendered layout layouts/application.html.erb (Duration: 34.2ms | Allocations: 2351)
+Completed 200 OK in 79ms (Views: 41.5ms | ActiveRecord: 25.5ms | Allocations: 3720)
+
+
+Started GET "/comments" for 127.0.0.1 at 2025-11-13 13:07:46 +0000
+Processing by CommentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering comments/index.html.erb within layouts/application
+  [1m[36mComment Load (22.4ms)[0m  [1m[34mSELECT "comments".* FROM "comments"[0m
+  ↳ app/views/comments/index.html.erb:6
+  Rendered comments/_comment.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered comments/index.html.erb within layouts/application (Duration: 39.0ms | Allocations: 826)
+  Rendered layout layouts/application.html.erb (Duration: 66.6ms | Allocations: 2132)
+Completed 200 OK in 73ms (Views: 48.5ms | ActiveRecord: 22.4ms | Allocations: 2403)
+
+
+Started GET "/comments" for 127.0.0.1 at 2025-11-13 13:07:47 +0000
+Processing by CommentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering comments/index.html.erb within layouts/application
+  [1m[36mComment Load (21.8ms)[0m  [1m[34mSELECT "comments".* FROM "comments"[0m
+  ↳ app/views/comments/index.html.erb:6
+  Rendered comments/_comment.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered comments/index.html.erb within layouts/application (Duration: 38.0ms | Allocations: 824)
+  Rendered layout layouts/application.html.erb (Duration: 56.9ms | Allocations: 2130)
+Completed 200 OK in 65ms (Views: 39.2ms | ActiveRecord: 21.8ms | Allocations: 2399)
+
+
+Started GET "/comments/1" for 127.0.0.1 at 2025-11-13 13:08:06 +0000
+Processing by CommentsController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mComment Load (23.2ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:63:in `set_comment'
+  Rendering layout layouts/application.html.erb
+  Rendering comments/show.html.erb within layouts/application
+  Rendered comments/_comment.html.erb (Duration: 0.2ms | Allocations: 19)
+  Rendered comments/show.html.erb within layouts/application (Duration: 11.2ms | Allocations: 535)
+  Rendered layout layouts/application.html.erb (Duration: 34.4ms | Allocations: 1833)
+Completed 200 OK in 79ms (Views: 43.3ms | ActiveRecord: 23.2ms | Allocations: 2531)
+
+
+Started GET "/posts/new" for 127.0.0.1 at 2025-11-13 13:08:15 +0000
+Processing by PostsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/new.html.erb within layouts/application
+  Rendered posts/_form.html.erb (Duration: 1.5ms | Allocations: 984)
+  Rendered posts/new.html.erb within layouts/application (Duration: 7.7ms | Allocations: 1065)
+  Rendered layout layouts/application.html.erb (Duration: 29.9ms | Allocations: 2381)
+Completed 200 OK in 39ms (Views: 35.0ms | ActiveRecord: 0.0ms | Allocations: 2650)
+
+
+Started POST "/posts" for 127.0.0.1 at 2025-11-13 13:08:32 +0000
+Processing by PostsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "post"=>{"title"=>"This is the second post ", "body"=>"Ruby on rails is sweet"}, "commit"=>"Create Post"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/posts_controller.rb:27:in `block in create'
+  [1m[36mPost Create (29.0ms)[0m  [1m[32mINSERT INTO "posts" ("title", "body", "created_at", "updated_at") VALUES (?, ?, ?, ?)[0m  [["title", "This is the second post "], ["body", "Ruby on rails is sweet"], ["created_at", "2025-11-13 13:08:32.725157"], ["updated_at", "2025-11-13 13:08:32.725157"]]
+  ↳ app/controllers/posts_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (56.4ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/posts_controller.rb:27:in `block in create'
+Redirected to http://0.0.0.0:3000/posts/2
+Completed 302 Found in 130ms (ActiveRecord: 85.4ms | Allocations: 2075)
+
+
+Started GET "/posts/2" for 127.0.0.1 at 2025-11-13 13:08:32 +0000
+Processing by PostsController#show as TURBO_STREAM
+  Parameters: {"id"=>"2"}
+  [1m[36mPost Load (28.3ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:63:in `set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 20)
+  Rendered posts/show.html.erb within layouts/application (Duration: 8.8ms | Allocations: 563)
+  Rendered layout layouts/application.html.erb (Duration: 39.4ms | Allocations: 1863)
+Completed 200 OK in 87ms (Views: 48.2ms | ActiveRecord: 28.3ms | Allocations: 2566)
+
+
+Started GET "/posts" for 127.0.0.1 at 2025-11-13 13:08:34 +0000
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (26.2ms)[0m  [1m[34mSELECT "posts".* FROM "posts"[0m
+  ↳ app/views/posts/index.html.erb:6
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/index.html.erb within layouts/application (Duration: 51.7ms | Allocations: 948)
+  Rendered layout layouts/application.html.erb (Duration: 72.9ms | Allocations: 2254)
+Completed 200 OK in 82ms (Views: 53.1ms | ActiveRecord: 26.2ms | Allocations: 2523)
+
+
+Started GET "/posts" for 127.0.0.1 at 2025-11-13 13:08:35 +0000
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (24.7ms)[0m  [1m[34mSELECT "posts".* FROM "posts"[0m
+  ↳ app/views/posts/index.html.erb:6
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/index.html.erb within layouts/application (Duration: 48.9ms | Allocations: 939)
+  Rendered layout layouts/application.html.erb (Duration: 70.7ms | Allocations: 2245)
+Completed 200 OK in 79ms (Views: 51.8ms | ActiveRecord: 24.7ms | Allocations: 2514)
+
+
+Started GET "/posts" for 127.0.0.1 at 2025-11-13 13:08:35 +0000
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (21.6ms)[0m  [1m[34mSELECT "posts".* FROM "posts"[0m
+  ↳ app/views/posts/index.html.erb:6
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/index.html.erb within layouts/application (Duration: 46.9ms | Allocations: 947)
+  Rendered layout layouts/application.html.erb (Duration: 67.3ms | Allocations: 2257)
+Completed 200 OK in 75ms (Views: 51.1ms | ActiveRecord: 21.6ms | Allocations: 2526)
+
+
+Started GET "/posts/1" for 127.0.0.1 at 2025-11-13 13:08:38 +0000
+Processing by PostsController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mPost Load (20.0ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:63:in `set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/show.html.erb within layouts/application (Duration: 9.1ms | Allocations: 519)
+  Rendered layout layouts/application.html.erb (Duration: 29.7ms | Allocations: 1817)
+Completed 200 OK in 69ms (Views: 37.3ms | ActiveRecord: 20.0ms | Allocations: 2517)
+
+
+Started GET "/posts/2" for 127.0.0.1 at 2025-11-13 13:08:39 +0000
+Processing by PostsController#show as HTML
+  Parameters: {"id"=>"2"}
+  [1m[36mPost Load (19.2ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:63:in `set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 20)
+  Rendered posts/show.html.erb within layouts/application (Duration: 8.1ms | Allocations: 534)
+  Rendered layout layouts/application.html.erb (Duration: 28.5ms | Allocations: 1832)
+Completed 200 OK in 66ms (Views: 36.3ms | ActiveRecord: 19.2ms | Allocations: 2532)
+
+
+Started GET "/posts/2" for 127.0.0.1 at 2025-11-13 13:08:42 +0000
+Processing by PostsController#show as HTML
+  Parameters: {"id"=>"2"}
+  [1m[36mPost Load (19.3ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:63:in `set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 20)
+  Rendered posts/show.html.erb within layouts/application (Duration: 7.8ms | Allocations: 532)
+  Rendered layout layouts/application.html.erb (Duration: 26.4ms | Allocations: 1830)
+Completed 200 OK in 66ms (Views: 34.0ms | ActiveRecord: 19.3ms | Allocations: 2529)
+
+
+Started GET "/posts" for 127.0.0.1 at 2025-11-13 13:08:46 +0000
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (19.6ms)[0m  [1m[34mSELECT "posts".* FROM "posts"[0m
+  ↳ app/views/posts/index.html.erb:6
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/index.html.erb within layouts/application (Duration: 46.9ms | Allocations: 947)
+  Rendered layout layouts/application.html.erb (Duration: 77.3ms | Allocations: 2253)
+Completed 200 OK in 87ms (Views: 61.0ms | ActiveRecord: 19.6ms | Allocations: 2522)
+
+
+Started GET "/comments" for 127.0.0.1 at 2025-11-13 13:08:54 +0000
+Processing by CommentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering comments/index.html.erb within layouts/application
+  [1m[36mComment Load (21.2ms)[0m  [1m[34mSELECT "comments".* FROM "comments"[0m
+  ↳ app/views/comments/index.html.erb:6
+  Rendered comments/_comment.html.erb (Duration: 0.7ms | Allocations: 19)
+  Rendered comments/index.html.erb within layouts/application (Duration: 37.2ms | Allocations: 828)
+  Rendered layout layouts/application.html.erb (Duration: 58.9ms | Allocations: 2134)
+Completed 200 OK in 67ms (Views: 40.9ms | ActiveRecord: 21.2ms | Allocations: 2401)
+
+
+Started GET "/comments/1" for 127.0.0.1 at 2025-11-13 13:08:57 +0000
+Processing by CommentsController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mComment Load (20.2ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:63:in `set_comment'
+  Rendering layout layouts/application.html.erb
+  Rendering comments/show.html.erb within layouts/application
+  Rendered comments/_comment.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered comments/show.html.erb within layouts/application (Duration: 8.0ms | Allocations: 529)
+  Rendered layout layouts/application.html.erb (Duration: 31.3ms | Allocations: 1827)
+Completed 200 OK in 70ms (Views: 38.9ms | ActiveRecord: 20.2ms | Allocations: 2525)
+
+
+Started GET "/comments/new" for 127.0.0.1 at 2025-11-13 13:08:58 +0000
+Processing by CommentsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering comments/new.html.erb within layouts/application
+  Rendered comments/_form.html.erb (Duration: 3.4ms | Allocations: 966)
+  Rendered comments/new.html.erb within layouts/application (Duration: 7.8ms | Allocations: 1046)
+  Rendered layout layouts/application.html.erb (Duration: 22.2ms | Allocations: 2352)
+Completed 200 OK in 30ms (Views: 25.3ms | ActiveRecord: 0.0ms | Allocations: 2622)
+
+
+Started POST "/comments" for 127.0.0.1 at 2025-11-13 13:09:22 +0000
+Processing by CommentsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "comment"=>{"post_id"=>"2", "body"=>"I believe you, indeed, ruby on rails is sweet"}, "commit"=>"Create Comment"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+  [1m[36mPost Load (15.5ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+  [1m[36mComment Create (9.1ms)[0m  [1m[32mINSERT INTO "comments" ("post_id", "body", "created_at", "updated_at") VALUES (?, ?, ?, ?)[0m  [["post_id", 2], ["body", "I believe you, indeed, ruby on rails is sweet"], ["created_at", "2025-11-13 13:09:22.372640"], ["updated_at", "2025-11-13 13:09:22.372640"]]
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (62.1ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/comments_controller.rb:27:in `block in create'
+Redirected to http://0.0.0.0:3000/comments/2
+Completed 302 Found in 139ms (ActiveRecord: 86.8ms | Allocations: 2945)
+
+
+Started GET "/comments/2" for 127.0.0.1 at 2025-11-13 13:09:22 +0000
+Processing by CommentsController#show as TURBO_STREAM
+  Parameters: {"id"=>"2"}
+  [1m[36mComment Load (22.8ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/comments_controller.rb:63:in `set_comment'
+  Rendering layout layouts/application.html.erb
+  Rendering comments/show.html.erb within layouts/application
+  Rendered comments/_comment.html.erb (Duration: 0.1ms | Allocations: 20)
+  Rendered comments/show.html.erb within layouts/application (Duration: 9.5ms | Allocations: 556)
+  Rendered layout layouts/application.html.erb (Duration: 32.3ms | Allocations: 1854)
+Completed 200 OK in 75ms (Views: 41.1ms | ActiveRecord: 22.8ms | Allocations: 2555)
+
+
+Started GET "/comments" for 127.0.0.1 at 2025-11-13 13:09:25 +0000
+Processing by CommentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering comments/index.html.erb within layouts/application
+  [1m[36mComment Load (23.5ms)[0m  [1m[34mSELECT "comments".* FROM "comments"[0m
+  ↳ app/views/comments/index.html.erb:6
+  Rendered comments/_comment.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered comments/_comment.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered comments/index.html.erb within layouts/application (Duration: 48.1ms | Allocations: 943)
+  Rendered layout layouts/application.html.erb (Duration: 80.6ms | Allocations: 2249)
+Completed 200 OK in 89ms (Views: 62.1ms | ActiveRecord: 23.5ms | Allocations: 2518)
+
+
+Started GET "/posts" for 127.0.0.1 at 2025-11-13 13:09:33 +0000
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (22.9ms)[0m  [1m[34mSELECT "posts".* FROM "posts"[0m
+  ↳ app/views/posts/index.html.erb:6
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/index.html.erb within layouts/application (Duration: 47.8ms | Allocations: 945)
+  Rendered layout layouts/application.html.erb (Duration: 70.5ms | Allocations: 2251)
+Completed 200 OK in 80ms (Views: 53.3ms | ActiveRecord: 22.9ms | Allocations: 2518)
+
+
+Started GET "/posts/2" for 127.0.0.1 at 2025-11-13 13:09:37 +0000
+Processing by PostsController#show as HTML
+  Parameters: {"id"=>"2"}
+  [1m[36mPost Load (22.2ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:63:in `set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 20)
+  Rendered posts/show.html.erb within layouts/application (Duration: 9.3ms | Allocations: 526)
+  Rendered layout layouts/application.html.erb (Duration: 41.7ms | Allocations: 1824)
+Completed 200 OK in 84ms (Views: 49.4ms | ActiveRecord: 22.2ms | Allocations: 2523)
+
+
+Started GET "/posts" for 127.0.0.1 at 2025-11-13 13:09:41 +0000
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (25.3ms)[0m  [1m[34mSELECT "posts".* FROM "posts"[0m
+  ↳ app/views/posts/index.html.erb:6
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/_post.html.erb (Duration: 0.1ms | Allocations: 19)
+  Rendered posts/index.html.erb within layouts/application (Duration: 51.3ms | Allocations: 948)
+  Rendered layout layouts/application.html.erb (Duration: 74.1ms | Allocations: 2254)
+Completed 200 OK in 84ms (Views: 53.9ms | ActiveRecord: 25.3ms | Allocations: 2524)
+
+
+Started GET "/posts/new" for 127.0.0.1 at 2025-11-13 14:50:43 +0000
+Processing by PostsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/new.html.erb within layouts/application
+  Rendered posts/_form.html.erb (Duration: 1.5ms | Allocations: 998)
+  Rendered posts/new.html.erb within layouts/application (Duration: 9.5ms | Allocations: 1079)
+  Rendered layout layouts/application.html.erb (Duration: 132.8ms | Allocations: 16194)
+Completed 200 OK in 207ms (Views: 134.0ms | ActiveRecord: 26.8ms | Allocations: 18438)
+
+
